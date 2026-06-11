@@ -1,80 +1,42 @@
-<!DOCTYPE html>
+{% extends "layout.html" %}
 
-<html lang="en">
-    <head>
-        <link href="/static/styles.css" rel="stylesheet">
-        <title>Birthdays</title>
-    </head>
-    <body>
+{% block title %}
+    Portfolio
+{% endblock %}
 
-        <div class="header">
-            <h1>Birthdays</h1>
-        </div>
+{% block main %}
 
-        <div class="container">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Symbol</th>
+            <th>Shares</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
 
-            <div class="section">
-                <h2>Add a Birthday</h2>
+    <tbody>
+        {% for stock in stocks %}
+        <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.shares }}</td>
+            <td>{{ stock.price | usd }}</td>
+            <td>{{ stock.total | usd }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 
-                <form action="/" method="post">
-                    <input
-                        name="name"
-                        type="text"
-                        placeholder="Name"
-                        required
-                    >
+    <tfoot>
+        <tr>
+            <td colspan="3"><strong>Cash</strong></td>
+            <td>{{ cash | usd }}</td>
+        </tr>
+        <tr>
+            <td colspan="3"><strong>Grand Total</strong></td>
+            <td>{{ total | usd }}</td>
+        </tr>
+    </tfoot>
+</table>
 
-                    <input
-                        name="month"
-                        type="number"
-                        min="1"
-                        max="12"
-                        placeholder="Month"
-                        required
-                    >
-
-                    <input
-                        name="day"
-                        type="number"
-                        min="1"
-                        max="31"
-                        placeholder="Day"
-                        required
-                    >
-
-                    <button type="submit">
-                        Add Birthday
-                    </button>
-                </form>
-            </div>
-
-            <div class="section">
-
-                <h2>All Birthdays</h2>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Birthday</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for birthday in birthdays %}
-                        <tr>
-                            <td>{{ birthday.name }}</td>
-                            <td>{{ birthday.month }}/{{ birthday.day }}</td>
-                        </tr>
-                        {% endfor %}
-
-                    </tbody>
-                </table>
-
-            </div>
-
-        </div>
-
-    </body>
-</html>
+{% endblock %}

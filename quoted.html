@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<h3>Quote Result</h3>
+
+<p>Company: {{ stock.name }}</p>
+<p>Symbol: {{ stock.symbol }}</p>
+<p>Price: {{ stock.price | usd }}</p>
+
+{% endblock %}
